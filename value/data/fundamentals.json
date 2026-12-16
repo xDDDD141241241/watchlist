@@ -36,7 +36,7 @@
    },
    "country": "South Korea",
    "currency": "KRW",
-   "fetched": "2026-12-16T17:21:07+00:00",
+   "fetched": "2026-12-16T17:23:16+00:00",
    "fin_currency": "KRW",
    "fx": 1.0,
    "industry": "Consumer Electronics",
@@ -101,7 +101,7 @@
    },
    "country": "Germany",
    "currency": "EUR",
-   "fetched": "2026-12-16T17:20:54+00:00",
+   "fetched": "2026-12-16T17:23:03+00:00",
    "fin_currency": "EUR",
    "fx": 1.0,
    "industry": "Insurance - Diversified",
@@ -166,7 +166,7 @@
    },
    "country": "United States",
    "currency": "USD",
-   "fetched": "2026-12-16T17:20:27+00:00",
+   "fetched": "2026-12-16T17:22:33+00:00",
    "fin_currency": "USD",
    "fx": 1.0,
    "industry": "Electronic Components",
@@ -177,7 +177,7 @@
    "sec_error": "403 Client Error: Forbidden for url: https://www.sec.gov/files/company_tickers.json",
    "sector": "Technology",
    "shares_class": 2469261188.0,
-   "shares_now": 2469261292.410064,
+   "shares_now": 2469261392.6254506,
    "symbol": "APH",
    "years": [
     {
@@ -232,7 +232,7 @@
    },
    "country": "United States",
    "currency": "USD",
-   "fetched": "2026-12-16T17:20:29+00:00",
+   "fetched": "2026-12-16T17:22:35+00:00",
    "fin_currency": "USD",
    "fx": 1.0,
    "industry": "Semiconductors",
@@ -243,7 +243,7 @@
    "sec_error": "403 Client Error: Forbidden for url: https://www.sec.gov/files/company_tickers.json",
    "sector": "Technology",
    "shares_class": 4773629865.0,
-   "shares_now": 4773629984.793684,
+   "shares_now": 4773630139.353756,
    "symbol": "AVGO",
    "years": [
     {
@@ -298,7 +298,7 @@
    },
    "country": "United States",
    "currency": "USD",
-   "fetched": "2026-12-16T17:20:25+00:00",
+   "fetched": "2026-12-16T17:22:31+00:00",
    "fin_currency": "USD",
    "fx": 1.0,
    "industry": "Insurance - Diversified",
@@ -309,7 +309,7 @@
    "sec_error": "403 Client Error: Forbidden for url: https://www.sec.gov/files/company_tickers.json",
    "sector": "Financial Services",
    "shares_class": 1403805594.0,
-   "shares_now": 2124519200.2294238,
+   "shares_now": 2124519347.0610363,
    "symbol": "BRK-B",
    "years": [
     {
@@ -364,7 +364,7 @@
    },
    "country": "United States",
    "currency": "USD",
-   "fetched": "2026-12-16T17:20:42+00:00",
+   "fetched": "2026-12-16T17:22:49+00:00",
    "fin_currency": "USD",
    "fx": 1.0,
    "industry": "Specialty Business Services",
@@ -375,7 +375,7 @@
    "sec_error": "403 Client Error: Forbidden for url: https://www.sec.gov/files/company_tickers.json",
    "sector": "Industrials",
    "shares_class": 872262440.0,
-   "shares_now": 872262458.4297018,
+   "shares_now": 872262486.6575384,
    "symbol": "CPRT",
    "years": [
     {
@@ -430,7 +430,7 @@
    },
    "country": "Germany",
    "currency": "EUR",
-   "fetched": "2026-12-16T17:20:33+00:00",
+   "fetched": "2026-12-16T17:22:40+00:00",
    "fin_currency": "EUR",
    "fx": 1.0,
    "industry": "Financial Data & Stock Exchanges",
@@ -495,7 +495,7 @@
    },
    "country": "United States",
    "currency": "USD",
-   "fetched": "2026-12-16T17:20:44+00:00",
+   "fetched": "2026-12-16T17:22:51+00:00",
    "fin_currency": "USD",
    "fx": 1.0,
    "industry": "Diagnostics & Research",
@@ -506,7 +506,7 @@
    "sec_error": "403 Client Error: Forbidden for url: https://www.sec.gov/files/company_tickers.json",
    "sector": "Healthcare",
    "shares_class": 703530815.0,
-   "shares_now": 703530775.2227892,
+   "shares_now": 703530837.2064548,
    "symbol": "DHR",
    "years": [
     {
@@ -561,7 +561,7 @@
    },
    "country": "United Kingdom",
    "currency": "GBP",
-   "fetched": "2026-12-16T17:21:10+00:00",
+   "fetched": "2026-12-16T17:23:19+00:00",
    "fin_currency": "GBP",
    "fx": 1.0,
    "industry": "Leisure",
@@ -626,7 +626,7 @@
    },
    "country": "United States",
    "currency": "USD",
-   "fetched": "2026-12-16T17:20:20+00:00",
+   "fetched": "2026-12-16T17:22:26+00:00",
    "fin_currency": "USD",
    "fx": 1.0,
    "industry": "Internet Content & Information",
@@ -637,7 +637,7 @@
    "sec_error": "403 Client Error: Forbidden for url: https://www.sec.gov/files/company_tickers.json",
    "sector": "Communication Services",
    "shares_class": 5579000000.0,
-   "shares_now": 12293998706.971004,
+   "shares_now": 12293999146.94004,
    "symbol": "GOOG",
    "years": [
     {
@@ -692,7 +692,7 @@
    },
    "country": "United States",
    "currency": "USD",
-   "fetched": "2026-12-16T17:20:50+00:00",
+   "fetched": "2026-12-16T17:22:58+00:00",
    "fin_currency": "USD",
    "fx": 1.0,
    "industry": "Software - Infrastructure",
@@ -703,7 +703,7 @@
    "sec_error": "403 Client Error: Forbidden for url: https://www.sec.gov/files/company_tickers.json",
    "sector": "Technology",
    "shares_class": 383177586.0,
-   "shares_now": 587499755.7685128,
+   "shares_now": 587499741.5568266,
    "symbol": "IOT",
    "years": [
     {
@@ -758,7 +758,7 @@
    },
    "country": "United Kingdom",
    "currency": "USD",
-   "fetched": "2026-12-16T17:20:31+00:00",
+   "fetched": "2026-12-16T17:22:38+00:00",
    "fin_currency": "USD",
    "fx": 1.0,
    "industry": "Specialty Chemicals",
@@ -766,9 +766,10 @@
    "px_factor": 1.0,
    "quote_type": "EQUITY",
    "sec": null,
+   "sec_error": "403 Client Error: Forbidden for url: https://www.sec.gov/files/company_tickers.json",
    "sector": "Basic Materials",
    "shares_class": 459083779.0,
-   "shares_now": 459083757.5413097,
+   "shares_now": 459083768.93578166,
    "symbol": "LIN",
    "years": [
     {
@@ -823,7 +824,7 @@
    },
    "country": "United States",
    "currency": "USD",
-   "fetched": "2026-12-16T17:20:59+00:00",
+   "fetched": "2026-12-16T17:23:07+00:00",
    "fin_currency": "USD",
    "fx": 1.0,
    "industry": "Restaurants",
@@ -834,7 +835,7 @@
    "sec_error": "403 Client Error: Forbidden for url: https://www.sec.gov/files/company_tickers.json",
    "sector": "Consumer Cyclical",
    "shares_class": 705784744.0,
-   "shares_now": 705784725.0885394,
+   "shares_now": 705784808.5302348,
    "symbol": "MCD",
    "years": [
     {
@@ -889,7 +890,7 @@
    },
    "country": "United States",
    "currency": "USD",
-   "fetched": "2026-12-16T17:20:35+00:00",
+   "fetched": "2026-12-16T17:22:42+00:00",
    "fin_currency": "USD",
    "fx": 1.0,
    "industry": "Software - Infrastructure",
@@ -900,7 +901,7 @@
    "sec_error": "403 Client Error: Forbidden for url: https://www.sec.gov/files/company_tickers.json",
    "sector": "Technology",
    "shares_class": 7426194552.0,
-   "shares_now": 7426194543.221878,
+   "shares_now": 7426194883.305816,
    "symbol": "MSFT",
    "years": [
     {
@@ -955,7 +956,7 @@
    },
    "country": "United States",
    "currency": "USD",
-   "fetched": "2026-12-16T17:21:01+00:00",
+   "fetched": "2026-12-16T17:23:10+00:00",
    "fin_currency": "USD",
    "fx": 1.0,
    "industry": "Footwear & Accessories",
@@ -966,7 +967,7 @@
    "sec_error": "403 Client Error: Forbidden for url: https://www.sec.gov/files/company_tickers.json",
    "sector": "Consumer Cyclical",
    "shares_class": 1203921077.0,
-   "shares_now": 1485308898.2223263,
+   "shares_now": 1485308838.0047505,
    "symbol": "NKE",
    "years": [
     {
@@ -1021,7 +1022,7 @@
    },
    "country": "United States",
    "currency": "USD",
-   "fetched": "2026-12-16T17:20:48+00:00",
+   "fetched": "2026-12-16T17:22:56+00:00",
    "fin_currency": "USD",
    "fx": 1.0,
    "industry": "Specialty Industrial Machinery",
@@ -1032,7 +1033,7 @@
    "sec_error": "403 Client Error: Forbidden for url: https://www.sec.gov/files/company_tickers.json",
    "sector": "Industrials",
    "shares_class": 53981209.0,
-   "shares_now": 53981205.633802816,
+   "shares_now": 53981206.44436119,
    "symbol": "NNE",
    "years": [
     {
@@ -1077,7 +1078,7 @@
    },
    "country": "United States",
    "currency": "USD",
-   "fetched": "2026-12-16T17:21:05+00:00",
+   "fetched": "2026-12-16T17:23:14+00:00",
    "fin_currency": "USD",
    "fx": 1.0,
    "industry": "Software - Infrastructure",
@@ -1088,7 +1089,7 @@
    "sec_error": "403 Client Error: Forbidden for url: https://www.sec.gov/files/company_tickers.json",
    "sector": "Technology",
    "shares_class": 3117708046.0,
-   "shares_now": 3117707879.8627214,
+   "shares_now": 3117707827.1643867,
    "symbol": "ORCL",
    "years": [
     {
@@ -1143,7 +1144,7 @@
    },
    "country": "United States",
    "currency": "USD",
-   "fetched": "2026-12-16T17:21:03+00:00",
+   "fetched": "2026-12-16T17:23:12+00:00",
    "fin_currency": "USD",
    "fx": 1.0,
    "industry": "Household & Personal Products",
@@ -1154,7 +1155,7 @@
    "sec_error": "403 Client Error: Forbidden for url: https://www.sec.gov/files/company_tickers.json",
    "sector": "Consumer Defensive",
    "shares_class": 2317783143.0,
-   "shares_now": 2317783048.7959914,
+   "shares_now": 2317783049.381585,
    "symbol": "PG",
    "years": [
     {
@@ -1209,7 +1210,7 @@
    },
    "country": "France",
    "currency": "EUR",
-   "fetched": "2026-12-16T17:20:37+00:00",
+   "fetched": "2026-12-16T17:22:44+00:00",
    "fin_currency": "EUR",
    "fx": 1.0,
    "industry": "Luxury Goods",
@@ -1274,7 +1275,7 @@
    },
    "country": "United States",
    "currency": "USD",
-   "fetched": "2026-12-16T17:20:57+00:00",
+   "fetched": "2026-12-16T17:23:05+00:00",
    "fin_currency": "USD",
    "fx": 1.0,
    "industry": "Medical Devices",
@@ -1285,7 +1286,7 @@
    "sec_error": "403 Client Error: Forbidden for url: https://www.sec.gov/files/company_tickers.json",
    "sector": "Healthcare",
    "shares_class": 380691004.0,
-   "shares_now": 380691017.9431072,
+   "shares_now": 380691008.9486987,
    "symbol": "SYK",
    "years": [
     {
@@ -1340,7 +1341,7 @@
    },
    "country": "United States",
    "currency": "USD",
-   "fetched": "2026-12-16T17:20:53+00:00",
+   "fetched": "2026-12-16T17:23:01+00:00",
    "fin_currency": "USD",
    "fx": 1.0,
    "industry": "Software - Infrastructure",
@@ -1351,7 +1352,7 @@
    "sec_error": "403 Client Error: Forbidden for url: https://www.sec.gov/files/company_tickers.json",
    "sector": "Technology",
    "shares_class": 89700000.0,
-   "shares_now": 89699996.9160357,
+   "shares_now": 89700004.7151277,
    "symbol": "VRSN",
    "years": [
     {
@@ -1406,7 +1407,7 @@
    },
    "country": "United States",
    "currency": "USD",
-   "fetched": "2026-12-16T17:20:40+00:00",
+   "fetched": "2026-12-16T17:22:47+00:00",
    "fin_currency": "USD",
    "fx": 1.0,
    "industry": "Utilities - Independent Power Producers",
@@ -1417,7 +1418,7 @@
    "sec_error": "403 Client Error: Forbidden for url: https://www.sec.gov/files/company_tickers.json",
    "sector": "Utilities",
    "shares_class": 339394683.0,
-   "shares_now": 339394703.24460846,
+   "shares_now": 339394664.9889316,
    "symbol": "VST",
    "years": [
     {
@@ -1472,7 +1473,7 @@
    },
    "country": "Netherlands",
    "currency": "EUR",
-   "fetched": "2026-12-16T17:20:22+00:00",
+   "fetched": "2026-12-16T17:22:28+00:00",
    "fin_currency": "EUR",
    "fx": 1.0,
    "industry": "Specialty Business Services",
@@ -1537,7 +1538,7 @@
    },
    "country": "United States",
    "currency": "USD",
-   "fetched": "2026-12-16T17:20:46+00:00",
+   "fetched": "2026-12-16T17:22:54+00:00",
    "fin_currency": "USD",
    "fx": 1.0,
    "industry": "Waste Management",
@@ -1548,7 +1549,7 @@
    "sec_error": "403 Client Error: Forbidden for url: https://www.sec.gov/files/company_tickers.json",
    "sector": "Industrials",
    "shares_class": 397634916.0,
-   "shares_now": 397634910.5187442,
+   "shares_now": 397634929.20787895,
    "symbol": "WM",
    "years": [
     {
@@ -1594,5 +1595,5 @@
    ]
   }
  },
- "updated": "2026-12-16T17:21:11+00:00"
+ "updated": "2026-12-16T17:23:20+00:00"
 }
