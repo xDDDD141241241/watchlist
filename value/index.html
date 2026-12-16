@@ -440,7 +440,7 @@ function renderDetail(sym){
     o.Y.slice().reverse().map(y=>`<tr><td class="d">${y.end}</td><td class="num">${money(y.revenue)}</td><td class="num">${pct(y.margin)}</td><td class="num ${(o.method==="cash"?y.owner:y.net_income)<0?"r":""}">${money(o.method==="cash"?y.owner:y.net_income)}</td><td class="num">${y.sbc!=null&&y.ocf>0?pct(y.sbc/y.ocf,0):"—"}</td><td class="num">${money(y.diluted_shares)}</td></tr>`).join("")
     }</table><div class="src">${esc(c)}${o.f.fin_currency&&o.f.fin_currency!==c?` (converted from ${esc(o.f.fin_currency)})`:""}. ${o.method==="cash"?"*Cash from the business − investment spending − stock pay. ":""}Stock pay as % of operating cash flow.</div>`;
 
-  const secLine = o.f.sec ? `SEC filings (CIK ${o.f.sec.cik}): ${o.f.sec.revenue.length} years of revenue` : (o.f.country==="United States"?"SEC cross-check unavailable":"No official cross-check for non-US companies in the free version");
+  const secLine = o.f.sec ? `SEC filings (CIK ${o.f.sec.cik}): ${o.f.sec.revenue.length} years of revenue` : (o.f.fin_currency==="USD"&&!o.sym.includes(".")?"SEC cross-check unavailable this time":"No official cross-check for non-US companies in the free version");
   el.innerHTML = `
   <div class="dhead"><span class="sym">${esc(sym)}</span><span class="nm">${esc(o.name)}</span>
     <span class="meta">${esc(o.f.sector||"")}${o.f.industry?" · "+esc(o.f.industry):""}${o.f.country?" · "+esc(o.f.country):""}</span>

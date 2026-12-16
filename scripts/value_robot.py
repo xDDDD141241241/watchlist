@@ -27,7 +27,8 @@ FUND = os.path.join(DDIR, "fundamentals.json")
 PRICES = os.path.join(DDIR, "prices.json")
 ACTION_TXT = os.path.join(DDIR, "_last_action.txt")
 
-SEC_HEADERS = {"User-Agent": "watchlist-value-page github.com/xDDDD141241241 (personal research)"}
+SEC_HEADERS = {"User-Agent": "Private research value-robot xDDDD141241241@users.noreply.github.com",
+               "Accept-Encoding": "gzip, deflate"}
 FUND_MAX_AGE_H = 20
 SUBUNIT = {"GBp": ("GBP", 0.01), "GBX": ("GBP", 0.01), "ZAc": ("ZAR", 0.01), "ILA": ("ILS", 0.01)}
 
@@ -258,7 +259,7 @@ def fetch_sec(sym):
 def fetch_company(sym):
     d = fetch_yahoo(sym)
     d["sec"] = None
-    if d["country"] == "United States" and d["fin_currency"] == "USD":
+    if d["fin_currency"] == "USD" and "." not in sym:  # US-listed, reports in dollars -> files with the SEC
         try:
             d["sec"] = fetch_sec(sym)
         except Exception as e:
