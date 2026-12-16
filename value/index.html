@@ -151,7 +151,7 @@ table.mini td{padding:4px 6px;font-size:12px}
     <th data-k="day">DAY</th>
     <th data-k="yld">CASH YLD<small>cash ÷ price</small></th>
     <th data-k="imp">PRICE NEEDS<small>growth / yr, 10 yrs</small></th>
-    <th data-k="del">DELIVERED<small>revenue / yr</small></th>
+    <th data-k="del">DELIVERED<small>revenue (BV) / yr</small></th>
     <th data-k="gap">GAP<small>delivered − needed</small></th>
     <th class="l" data-k="gap">READING</th>
     <th class="l" data-k="flags">DATA CHECKS</th>
@@ -172,7 +172,7 @@ table.mini td{padding:4px 6px;font-size:12px}
   <h2>HOW TO READ THE TABLE</h2>
   <ul>
     <li><b>PRICE NEEDS</b>: growth per year the price assumes over the next 10 years.</li>
-    <li><b>DELIVERED</b>: how fast revenue actually grew per year. 10Y = ten years from official SEC filings (US companies); 4Y = the free data only goes back about four years.</li>
+    <li><b>DELIVERED</b>: how fast revenue actually grew per year (for banks, insurers and exchanges: book value per share, marked BV). 10Y = ten years from official SEC filings (US companies); 4Y = the free data only goes back about four years.</li>
     <li><b>GAP</b> and <b>READING</b>: <span class="tag t-lo">ASKS LITTLE</span> means the price needs at least 3 points less growth than the company delivered. <span class="tag t-fair">IN LINE</span> means within 3 points. <span class="tag t-hi">ASKS A LOT</span> means it needs at least 3 points more. <span class="tag t-na">N/A</span> means this method can't value it, for example when the company has no positive cash flow yet.</li>
     <li><b>DATA CHECKS</b>: green dots = all fine, yellow = worth a look, red = the numbers may be wrong or don't fit the method. Click a row to see why.</li>
   </ul>
@@ -281,17 +281,21 @@ function analyse(sym){
   const yRev = Y.filter(y=>y.revenue!=null).map(y=>({end:y.end,val:y.revenue}));
   const lastY = yRev.length? yRev[yRev.length-1].end : null;
   const secOk = secRev.length>=5 && lastY && Math.abs(yrs(secRev[secRev.length-1].end,lastY))<1.2;
-  const revSeries = secOk ? secRev : yRev;
+  // banks/insurers/exchanges: revenue is distorted (investment gains, insurance accounting) -> book value per share
+  const bvSeries = Y.filter(y=>y.equity_bs>0 && y.shares_bs>0).map(y=>({end:y.end,val:y.equity_bs/y.shares_bs}));
+  const useBV = financial && bvSeries.length>=2;
+  const revSeries = useBV ? bvSeries : secOk ? secRev : yRev;
+  o.delWhat = useBV ? "book value per share" : "revenue";
   o.del = cagr(revSeries);
   o.delYears = revSeries.length>1 ? Math.round(yrs(revSeries[0].end, revSeries[revSeries.length-1].end)) : 0;
-  o.delSrc = secOk ? "SEC" : "Yahoo";
+  o.delSrc = (secOk && !useBV) ? "SEC" : "Yahoo";
   o.gap = (o.del!=null && o.imp!=null && isFinite(o.imp)) ? o.del-o.imp : (o.imp===Infinity? -1 : o.imp===-Infinity? 1 : null);
   o.reading = o.gap==null ? "na" : o.gap>=0.03 ? "lo" : o.gap<=-0.03 ? "hi" : "fair";
 
   /* ---- checks: is the method right, are the inputs complete and plausible? ---- */
   const F = o.flags, add=(lv,t)=>F.push({lv,t});
   if (brk) add("warn","Berkshire's reported profits include gains and losses on its stock portfolio, so they jump with the market. Treat this result loosely. Price-to-book (below) is the more useful check here.");
-  else if (financial) add("info","Bank, insurer or exchange: its cash-flow statement is distorted by customer money. So this uses profits (3-yr average) instead of free cash, and leaves debt out because debt is part of the business.");
+  else if (financial) add("info","Bank, insurer or exchange: its cash-flow statement is distorted by customer money. So this uses profits (3-yr average) instead of free cash, leaves debt out (debt is part of the business), and measures DELIVERED as growth in book value per share (marked BV) instead of revenue.");
   if (!(o.base>0)) add("bad", series.length ? "Doesn't produce positive "+(financial?"profit":"free cash")+" yet, so this method can't put a price on it. It has to be judged on its story and balance sheet." : "Cash-flow figures are missing, so it can't be valued.");
   const margins = Y.map(y=>y.margin).filter(v=>v!=null);
   if (margins.length>=3){
@@ -301,7 +305,8 @@ function analyse(sym){
   }
   const ly = Y[Y.length-1]||{};
   if (!financial && ly.sbc!=null && ly.ocf>0 && ly.sbc/ly.ocf>0.15) add("warn",`Stock pay to employees is ${pct(ly.sbc/ly.ocf,0)} of operating cash flow. It's already subtracted above, but it's a big, real cost to shareholders.`);
-  const shSeries = ((f.sec&&f.sec.diluted_shares&&f.sec.diluted_shares.length>=4) ? f.sec.diluted_shares : Y.filter(y=>y.diluted_shares).map(y=>({end:y.end,val:y.diluted_shares})));
+  const shY = Y.map(y=>({end:y.end,val:y.diluted_shares||y.shares_bs})).filter(x=>x.val);
+  const shSeries = ((f.sec&&f.sec.diluted_shares&&f.sec.diluted_shares.length>=4) ? f.sec.diluted_shares : shY);
   o.shG = cagr(shSeries);
   if (o.shG!=null){
     if (o.shG>0.01) add("warn",`Share count growing ${pct(o.shG)} a year: your slice of the company shrinks over time.`);
@@ -331,7 +336,7 @@ function analyse(sym){
   if (financial && bal.equity>0 && o.mcap) o.pb = o.mcap/(bal.equity*fx);
 
   /* ---- completeness checklist ---- */
-  const L=o.list, chk=(ok,t,na)=>L.push({s: na?"na": ok?"y":"n", t});
+  const L=o.list, chk=(ok,t,na,note)=>L.push({s: na?"na": ok?"y":"n", t, note});
   chk(!!p,"Current price");
   chk(Y.some(y=>y.ocf!=null),"Cash from the business", financial);
   chk(Y.some(y=>y.capex!=null),"Investment spending (subtracted)", financial);
@@ -340,7 +345,8 @@ function analyse(sym){
   chk(!!o.shares,"Number of shares (all share classes)");
   chk(o.shG!=null,"Share count history (dilution / buybacks)");
   chk(o.delYears>=8,"Long history (8+ years)");
-  chk(o.cross!=null && Math.abs(o.cross)<0.02,"Matches official filing", !f.sec);
+  const usFiler = fin==="USD" && !sym.includes(".");
+  chk(o.cross!=null && Math.abs(o.cross)<0.02,"Matches official filing", !usFiler, usFiler ? (f.sec?"":"SEC data couldn't be fetched") : "no free official source outside the US");
   o.bad = F.filter(x=>x.lv==="bad").length; o.warn = F.filter(x=>x.lv==="warn").length;
   o.score = o.bad*10 + o.warn;
   return o;
@@ -376,7 +382,7 @@ function render(){
       <td class="num ${o.day>0?"g":o.day<0?"r":"d"}">${pct(o.day,1,true)}</td>
       <td class="num">${pct(o.yld)}</td>
       <td class="num y">${impTxt(o.imp)}</td>
-      <td class="num">${pct(o.del)}<span class="pill">${o.delYears?o.delYears+"Y":""}</span></td>
+      <td class="num">${pct(o.del)}<span class="pill">${o.delYears?o.delYears+"Y":""}${o.delWhat!=="revenue"?" BV":""}</span></td>
       <td class="num ${o.gap>=0.03?"g":o.gap<=-0.03?"r":"a"}">${o.gap==null?"—":pts(o.gap)}</td>
       <td>${readTag(o.reading)}</td>
       <td>${dots(o)}</td>
@@ -426,7 +432,7 @@ function renderDetail(sym){
     your return ${st.rr}% − cash yield ${pct(o.yld)} ≈ <b>${o.yld!=null?pct(r-o.yld):"—"}</b> growth needed (napkin)<br>
     careful version (10 yrs, then ${st.tg}% forever): <b>${impTxt(o.imp)}</b> a year</div>
     ${(o.yld!=null && o.imp!=null && isFinite(o.imp) && Math.abs(o.imp-(r-o.yld))>0.02) ? `<p class="d">Why the two growth numbers differ: the napkin assumes growth lasts forever. The careful version only lets it last 10 years before it slows to ${st.tg}%, so ${o.imp>r-o.yld?"those 10 years have to grow faster to make up for it":"the 10 years can grow slower"}.</p>` : ""}
-    <p>Over the last ${o.delYears||"?"} years, revenue grew <b>${pct(o.del)}</b> a year (${o.delSrc}). ${o.reading==="lo"?'<span class="g">So the price needs less growth than the company has delivered.</span>':o.reading==="hi"?'<span class="r">So the price needs more growth than the company has delivered so far.</span>':o.reading==="fair"?'<span class="y">The price roughly matches its track record.</span>':""}</p>
+    <p>Over the last ${o.delYears||"?"} years, ${o.delWhat} grew <b>${pct(o.del)}</b> a year (${o.delSrc}). ${o.reading==="lo"?'<span class="g">So the price needs less growth than the company has delivered.</span>':o.reading==="hi"?'<span class="r">So the price needs more growth than the company has delivered so far.</span>':o.reading==="fair"?'<span class="y">The price roughly matches its track record.</span>':""}</p>
     ${o.pb?`<p>Price-to-book: <b>${o.pb.toFixed(2)}×</b> (the price compared with the company's net assets on paper).</p>`:""}`
     : `<p class="r">No positive ${o.method==="cash"?"free cash":"profit"} to work with, so the price can't be explained with this method.</p>${o.pb?`<p>Price-to-book: <b>${o.pb.toFixed(2)}×</b></p>`:""}`;
 
@@ -437,7 +443,7 @@ function renderDetail(sym){
     }</table><div class="src">Value per share in ${esc(c)}. Green: at least 10% above today's price. Red: at least 10% below.</div>` : `<div class="d">—</div>`;
 
   const hist = `<table class="mini"><tr><th class="l">YEAR END</th><th>REVENUE</th><th>OP MARGIN</th><th>${o.method==="cash"?"FREE CASH*":"PROFIT"}</th><th>STOCK PAY</th><th>SHARES</th></tr>${
-    o.Y.slice().reverse().map(y=>`<tr><td class="d">${y.end}</td><td class="num">${money(y.revenue)}</td><td class="num">${pct(y.margin)}</td><td class="num ${(o.method==="cash"?y.owner:y.net_income)<0?"r":""}">${money(o.method==="cash"?y.owner:y.net_income)}</td><td class="num">${y.sbc!=null&&y.ocf>0?pct(y.sbc/y.ocf,0):"—"}</td><td class="num">${money(y.diluted_shares)}</td></tr>`).join("")
+    o.Y.slice().reverse().map(y=>`<tr><td class="d">${y.end}</td><td class="num">${money(y.revenue)}</td><td class="num">${pct(y.margin)}</td><td class="num ${(o.method==="cash"?y.owner:y.net_income)<0?"r":""}">${money(o.method==="cash"?y.owner:y.net_income)}</td><td class="num">${y.sbc!=null&&y.ocf>0?pct(y.sbc/y.ocf,0):"—"}</td><td class="num">${money(y.diluted_shares||y.shares_bs)}</td></tr>`).join("")
     }</table><div class="src">${esc(c)}${o.f.fin_currency&&o.f.fin_currency!==c?` (converted from ${esc(o.f.fin_currency)})`:""}. ${o.method==="cash"?"*Cash from the business − investment spending − stock pay. ":""}Stock pay as % of operating cash flow.</div>`;
 
   const secLine = o.f.sec ? `SEC filings (CIK ${o.f.sec.cik}): ${o.f.sec.revenue.length} years of revenue` : (o.f.fin_currency==="USD"&&!o.sym.includes(".")?"SEC cross-check unavailable this time":"No official cross-check for non-US companies in the free version");
@@ -461,7 +467,7 @@ function renderDetail(sym){
         <ul class="flags">${o.flags.length? o.flags.map(x=>`<li><span class="lv ${x.lv}">${{bad:"RED",warn:"LOOK",ok:"GOOD",info:"NOTE"}[x.lv]}</span><span>${esc(x.t)}</span></li>`).join("") : `<li><span class="lv ok">GOOD</span><span>No warnings.</span></li>`}</ul>
       </div></div>
       <div class="box" style="margin-top:14px"><h3>WHAT WENT INTO IT — COMPLETENESS</h3><div class="in">
-        <ul class="cl">${o.list.map(x=>`<li><span class="ic ${x.s==="y"?"g":x.s==="n"?"r":"f"}">${x.s==="y"?"✓":x.s==="n"?"✗":"–"}</span><span class="${x.s==="na"?"f":""}">${esc(x.t)}${x.s==="na"?" (not used for this type of company)":""}</span></li>`).join("")}</ul>
+        <ul class="cl">${o.list.map(x=>`<li><span class="ic ${x.s==="y"?"g":x.s==="n"?"r":"f"}">${x.s==="y"?"✓":x.s==="n"?"✗":"–"}</span><span class="${x.s==="na"?"f":""}">${esc(x.t)}${x.note?` <span class="d">(${esc(x.note)})</span>`:x.s==="na"?" (not used for this type of company)":""}</span></li>`).join("")}</ul>
       </div></div>
       <div class="box" style="margin-top:14px"><h3>THE RAW NUMBERS</h3><div class="in">${hist}
         <div class="src">Sources: Yahoo Finance (figures fetched ${fmtDate(o.f.fetched)}, price ${fmtDate(o.p&&o.p.time)}) · ${secLine}.</div></div></div>

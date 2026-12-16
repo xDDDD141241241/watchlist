@@ -119,7 +119,7 @@ def fetch_yahoo(sym):
     bs = retry(lambda: t.balance_sheet)
 
     cols = []
-    for df in (cf, inc):
+    for df in (cf, inc, bs):
         if df is not None and not df.empty:
             cols += list(df.columns)
     cols = sorted(set(cols))
@@ -134,6 +134,8 @@ def fetch_yahoo(sym):
             "ocf": row(cf, ["Operating Cash Flow", "Cash Flow From Continuing Operating Activities"], c) if c in getattr(cf, "columns", []) else None,
             "capex": row(cf, ["Capital Expenditure", "Purchase Of PPE"], c) if c in getattr(cf, "columns", []) else None,
             "sbc": row(cf, ["Stock Based Compensation"], c) if c in getattr(cf, "columns", []) else None,
+            "equity_bs": row(bs, ["Stockholders Equity", "Common Stock Equity"], c) if c in getattr(bs, "columns", []) else None,
+            "shares_bs": row(bs, ["Ordinary Shares Number", "Share Issued"], c) if c in getattr(bs, "columns", []) else None,
         }
         if any(v is not None for k, v in y.items() if k != "end"):
             years.append(y)
@@ -207,11 +209,18 @@ def fx_rate(frm, to):
 _sec_map = None
 
 
+_sec_fail = None
+
+
 def sec_cik(sym):
-    global _sec_map
+    global _sec_map, _sec_fail
+    if _sec_fail:  # SEC refused once this run: don't keep asking
+        raise RuntimeError(_sec_fail)
     if _sec_map is None:
         r = requests.get("https://www.sec.gov/files/company_tickers.json", headers=SEC_HEADERS, timeout=30)
-        r.raise_for_status()
+        if r.status_code != 200:
+            _sec_fail = f"SEC refused the request (HTTP {r.status_code})"
+            raise RuntimeError(_sec_fail)
         _sec_map = {v["ticker"].upper(): int(v["cik_str"]) for v in r.json().values()}
     return _sec_map.get(sym.upper()) or _sec_map.get(sym.upper().replace("-", "."))
 
